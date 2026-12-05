@@ -42,7 +42,7 @@ var PHOTOS = {
    ================================================================== */
 var VIDEO = { src: '/love_arefeh/birthday/9179237910818527561.mp4', poster: '' };
 </script>
-<title>۱۸ سالگی عارفه مبارک</title>
+<title>۱۷ سالگی عارفه مبارک</title>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -215,9 +215,9 @@ main{transition:opacity .9s}body.locked main{opacity:0;pointer-events:none}body.
 <main>
   <section class="hero"><div class="gl">
     <small>دی‌ماهِ برفی، یک دختر به دنیا اومد</small>
-    <div class="num" aria-hidden="true">۱۸</div>
+    <div class="num" aria-hidden="true">۱۷</div>
     <h1>تولدت مبارک عارفه من!</h1>
-    <p class="sub">هجده سال از روزی می‌گذره که زمستون با آمدنت مهربون‌تر شد.</p>
+    <p class="sub"><span class="agen">۱۷</span> سال از روزی می‌گذره که زمستون با آمدنت مهربون‌تر شد.</p>
     <div class="cue">پایین بیا، چیزی برات نوشتم ↓</div>
   </div></section>
 
@@ -289,7 +289,7 @@ main{transition:opacity .9s}body.locked main{opacity:0;pointer-events:none}body.
       <ellipse class="fl-f" cx="66" cy="31" rx="5" ry="8" fill="#ffd98a"/><ellipse class="fl-f" cx="100" cy="23" rx="5" ry="8" fill="#ffd98a"/><ellipse class="fl-f" cx="134" cy="31" rx="5" ry="8" fill="#ffd98a"/></g>
       <rect x="30" y="68" width="140" height="42" rx="14" fill="#f9d6e2"/><rect x="14" y="108" width="172" height="48" rx="16" fill="#dccff7"/>
       <path d="M30 80q10 14 20 0t20 0 20 0 20 0 20 0 20 0 10 8V68H30z" fill="#fff" opacity=".9"/>
-      <text x="100" y="140" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">۱۸</text></svg>
+      <text x="100" y="140" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">۱۷</text></svg>
     <p id="ck">آرزوت رو بکن و شمع‌ها رو فوت کن.</p><button id="blow" type="button">فوت کن 🌬️</button>
     <div class="cv" id="cv" hidden><div class="cvi"><video id="cvid" playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
       <button id="cmute" type="button" aria-label="قطع و وصل صدا">🔊</button>
@@ -307,7 +307,7 @@ main{transition:opacity .9s}body.locked main{opacity:0;pointer-events:none}body.
       <p>هجده‌سالگیت پر از شادی، خوشبختی و اتفاق‌های قشنگ باشه ✨</p>
     </div>
   </section>
-  <footer>۱۸ سال. یک دنیا شادی. 🤍</footer>
+  <footer><span class="agen">۱۷</span> سال. یک دنیا شادی. 🤍</footer>
 </main>
 
 <script>
@@ -375,10 +375,18 @@ main{transition:opacity .9s}body.locked main{opacity:0;pointer-events:none}body.
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)},fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
-  /* countdown: set the real birthday here (year, month-1, day) */
-  var B=new Date(2026,11,22,0,0,0);
-  function tick(){var n=new Date(),d=B-n,a=d<0;d=Math.abs(d);
-    $('cl').textContent=a?'از لحظه‌ی ۱۸ ساله شدنت گذشته':'تا ۱۸ ساله شدن عارفه';
+  /* تولد: ۱۶ دی ۱۳۸۷ — سن و شمارش معکوس هر سال خودکار به‌روز می‌شوند */
+  var BY=1387,BM=10,BD=16;
+  var PF=new Intl.DateTimeFormat('en-US-u-ca-persian',{month:'numeric',day:'numeric'});
+  /* تاریخ میلادی ۱۶ دی در سال شمسی y */
+  function bday(y){for(var i=1;i<=10;i++){var p={};PF.formatToParts(new Date(y+622,0,i,12)).forEach(function(a){p[a.type]=a.value});
+    if(+p.month===BM&&+p.day===BD)return new Date(y+622,0,i)}return new Date(y+622,0,5)}
+  var B,age;
+  function setAge(n){var y=n.getFullYear()-623;while(bday(y)<=n)y++;B=bday(y);age=y-BY-1;
+    var t=fa(age);document.querySelector('.hero .num').textContent=t;document.querySelector('#cake svg text').textContent=t;
+    document.querySelectorAll('.agen').forEach(function(e){e.textContent=t});document.title=t+' سالگی عارفه مبارک'}
+  function tick(){var n=new Date();if(!B||n>=B)setAge(n);var d=B-n;
+    $('cl').textContent='تا '+fa(age+1)+' ساله شدن عارفه';
     $('cd').textContent=fa(Math.floor(d/864e5));$('ch').textContent=fa(Math.floor(d/36e5)%24);
     $('cm').textContent=fa(Math.floor(d/6e4)%60);$('cs').textContent=fa(Math.floor(d/1e3)%60)}
   tick();setInterval(tick,1000);
